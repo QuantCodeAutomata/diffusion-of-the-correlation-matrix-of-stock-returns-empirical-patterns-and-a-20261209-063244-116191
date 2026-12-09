@@ -1,0 +1,9 @@
+,value
+mean_peak_value_raw,1.7362937170331358
+mean_peak_lag_raw,23.956521739130434
+mean_peak_value_log,1.6427309259680472
+mean_peak_lag_log,27.08695652173913
+share_factors_peak_above_1_raw,1.0
+share_factors_below_guide_tau60_raw,0.6086956521739131
+share_factors_below_guide_tau60_log,0.5652173913043478
+share_factors_below_guide_tau160_raw,0.7391304347826086
