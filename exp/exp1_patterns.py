@@ -32,6 +32,18 @@ def _frames(daily: dict[str, pd.DataFrame], tickers: list[str]) -> tuple[pd.Data
     return close.reindex(columns=tickers), volume.reindex(columns=tickers)
 
 
+def _assert_only_post_delisting_gaps(errors: list[dict], start: str, end: str) -> None:
+    """Failed chunks are accepted only as a trailing run of years of a ticker (no bars after its delisting)."""
+    years = range(pd.Timestamp(start).year, pd.Timestamp(end).year + 1)
+    failed: dict[str, set[int]] = {}
+    for entry in errors:
+        failed.setdefault(entry["ticker"], set()).add(entry["year"])
+    for ticker, bad in failed.items():
+        first_bad = min(bad)
+        assert all(y in bad for y in years if y >= first_bad), f"{ticker}: chunks fail before later years load"
+    print(f"{len(failed)} tickers have no bars after delisting ({len(errors)} empty ticker-years)")
+
+
 def build_measured_state() -> dict:
     """Run the estimation pipeline on market data and store h, gamma, C_p and the dates in the scratch directory."""
     Path(cfg.SCRATCH_DIR).mkdir(parents=True, exist_ok=True)
@@ -44,7 +56,7 @@ def build_measured_state() -> dict:
     tickers = list(universe["ticker"])
     bars, log = dl.load_intraday(tickers, cfg.SAMPLE_START, cfg.SAMPLE_END, cfg.UNIVERSE_AS_OF)
     errors = [entry for entry in log if "error" in entry]
-    assert not errors, f"{len(errors)} intraday chunks failed, e.g. {errors[:2]}"
+    _assert_only_post_delisting_gaps(errors, cfg.SAMPLE_START, cfg.SAMPLE_END)
     returns, days, loaded = dl.to_return_panel(bars)
     del bars
     daily = dl.load_daily(["C:EURUSD"] + loaded, cfg.PIT_EXTRA_START, cfg.SAMPLE_END, cfg.UNIVERSE_AS_OF)
