@@ -115,6 +115,7 @@ def wf_equilibrium_statistics(r: float, a: float, K: int, omega0: np.ndarray, n_
         "r": r, "k": k, "corr_std": float(np.concatenate(offdiag).std()),
         "corr_std_theory": 1.0 / np.sqrt(r * (K - 2) + 1.0),
         "eig_min": float(eig.min(axis=1).mean()), "eig_max": float(eig.max(axis=1).mean()),
+        "eig_min_pooled": float(eig.min()), "eig_max_pooled": float(eig.max()),
         "skewness": float(stats.skew(pooled)), "ks_semicircle": float(ks),
         "lmax_S0": float(np.concatenate(lmax0).mean()),
     }

@@ -69,9 +69,11 @@ WF_STEPS_PER_DAY = 4  # Euler steps per day (Appendix D.2)
 WF_U_PAPER = 0.00119  # calibrated process time per day, Table 1
 WF_U_BRACKET = (1e-5, 0.05)  # root-finding bracket; not specified in the paper
 WF_TABLE5_R = [1.0, 1.5, 3.0, 6.0, 13.0, 30.0]  # r values of Table 5
-WF_EQ_BURN_IN = 2.0  # process time before equilibrium statistics are collected (not specified in the paper)
-WF_EQ_PATHS = 200  # paths of the equilibrium simulation for Table 5 (not specified in the paper)
-WF_EQ_STEPS = 400  # Euler steps per path for Table 5 (not specified in the paper)
+WF_EQ_BURN_IN = 5.0  # burn-in before collecting equilibrium statistics, in relaxation times 1/(2k); not specified in the paper
+WF_EQ_PATHS = 200  # independent paths of the equilibrium simulation for Table 5; not specified in the paper
+WF_EQ_SAMPLES = 20  # snapshots per path; not specified in the paper
+WF_EQ_SAMPLE_EVERY = 1.0  # time between snapshots, in relaxation times 1/(2k); not specified in the paper
+WF_EQ_STEPS_PER_RELAXATION = 20  # Euler steps per relaxation time 1/(2k); not specified in the paper
 
 # ---------------------------------------------------------------- exp_6: Gram-Schmidt walk
 GS_MU = 0.01  # drift towards the identity, per day (Eq. 22)
